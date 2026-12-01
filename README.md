@@ -9,6 +9,7 @@ index.html               page markup (English text is the default)
 assets/css/styles.css    styles
 assets/js/main.js        languages (EN/UA/DE/ES/PL/SV), menus, quote form
 assets/img/map-europe.svg  base map: Ukraine (incl. Crimea), EU members, neighbours
+assets/img/map-dark.svg    simplified dark version of it, shown in the Coverage section
 assets/img/              logo variants, favicons, social preview image
 assets/fonts/            Montserrat + Inter (latin, latin-ext, cyrillic), OFL licensed
 ```

@@ -284,6 +284,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   -webkit-mask-image: linear-gradient(180deg, transparent, #000 30%, #000 70%, transparent);
           mask-image: linear-gradient(180deg, transparent, #000 30%, #000 70%, transparent);
 }
+/* Fades the road and glow into the next dark section */
+.hero::after {
+  content: ""; position: absolute; inset: auto 0 0; z-index: -1; height: 260px;
+  background: linear-gradient(180deg, rgba(17, 20, 24, 0), rgba(17, 20, 24, .55) 45%, var(--ink) 92%);
+  pointer-events: none;
+}
 .hero-road {
   position: absolute; right: 0; bottom: 0; z-index: -1;
   width: min(68%, 1000px); height: 100%;
@@ -365,17 +371,41 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .map-base { display: block; width: 100%; height: auto; }
 .map-overlay { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
-.map-routes path { fill: none; stroke: var(--ink); stroke-linecap: round; }
+.map-routes path { fill: none; stroke: rgba(255, 255, 255, .42); stroke-linecap: round; }
 .map-routes--dom path { stroke-width: 2.4; }
 .map-routes--intl path { stroke-width: 2; stroke-dasharray: 6 7; animation: map-dash 1.4s linear infinite; }
 @keyframes map-dash { to { stroke-dashoffset: -26; } }
-.map-city circle { fill: #fff; stroke: var(--ink); stroke-width: 2.5; }
-.map-city--hub circle { fill: var(--ink); stroke: #fff; stroke-width: 3; }
+.map-city circle { fill: #fff; stroke: var(--ink); stroke-width: 2; }
+.map-city--hub circle { fill: var(--accent); stroke: #fff; stroke-width: 2.5; }
 .map-city text {
-  font: 600 14px var(--font-body); fill: var(--ink);
-  paint-order: stroke; stroke: #fff; stroke-width: 6px; stroke-linejoin: round;
+  font: 600 14px var(--font-body); fill: #e8ebef;
+  paint-order: stroke; stroke: rgba(17, 20, 24, .85); stroke-width: 4px; stroke-linejoin: round;
 }
 .map-city--hub text { font-weight: 700; font-size: 15px; }
+
+/* Desktop: the map fills the right side of the screen behind the text column */
+.section--map { position: relative; overflow: hidden; isolation: isolate; }
+.section--map::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(ellipse 60% 55% at 85% 50%, rgba(245, 179, 1, .08), transparent 70%);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 45%, #000 80%, transparent);
+          mask-image: linear-gradient(180deg, transparent, #000 45%, #000 80%, transparent);
+}
+.section--map .map-canvas {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent), linear-gradient(180deg, transparent, rgba(0, 0, 0, .7) 9%, #000 18%, #000 72%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent), linear-gradient(180deg, transparent, rgba(0, 0, 0, .7) 9%, #000 18%, #000 72%, transparent);
+}
+@media (min-width: 961px) {
+  .section--map { min-height: min(100svh, 920px); display: flex; align-items: center; }
+  .section--map > .container { width: 100%; }
+  .section--map .map-head { display: block; max-width: min(460px, 38%); margin-bottom: 0; position: relative; z-index: 1; }
+  .section--map .map-head .checklist { margin-top: 32px; }
+  .section--map .map { position: absolute; right: -3%; top: 50%; width: 64%; margin-top: calc(64vw * -774 / 2400); }
+}
+
+@media (min-width: 961px) and (max-width: 1400px) {
+  .map-city { transform: scale(1.45); }
+}
 
 /* ---------- Steps ---------- */
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; position: relative; }
