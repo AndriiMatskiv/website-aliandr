@@ -1,4 +1,5 @@
-/* Google Tag Manager, loaded only after the visitor accepts. */
+/* Google Tag Manager. Devices on Ukrainian time: loaded at once, with a notice and
+   opt-out. Everyone else: loaded only after the visitor accepts. */
 (function () {
   'use strict';
 
@@ -15,8 +16,30 @@
     sv: ['Vi vill använda cookies från Google Analytics för att se hur webbplatsen används. De sätts bara om du godkänner.', 'Godkänn', 'Avvisa', 'Cookie-inställningar']
   };
 
+  var NOTICE = {
+    en: ['We use Google Analytics cookies to see how the site is used. You can opt out at any time.', 'OK', 'Opt out'],
+    uk: ['Ми використовуємо файли cookie Google Analytics, щоб розуміти, як користуються сайтом. Ви можете відмовитися будь-коли.', 'Гаразд', 'Відмовитися'],
+    de: ['Wir verwenden Google-Analytics-Cookies, um zu sehen, wie die Website genutzt wird. Sie können jederzeit widersprechen.', 'OK', 'Widersprechen'],
+    es: ['Usamos cookies de Google Analytics para saber cómo se utiliza el sitio. Puede desactivarlas en cualquier momento.', 'De acuerdo', 'Desactivar'],
+    pl: ['Używamy plików cookie Google Analytics, aby wiedzieć, jak używana jest strona. Możesz zrezygnować w każdej chwili.', 'OK', 'Rezygnuję'],
+    sv: ['Vi använder cookies från Google Analytics för att se hur webbplatsen används. Du kan välja bort dem när som helst.', 'OK', 'Välj bort']
+  };
+
   var choice = null;
-  try { choice = localStorage.getItem(KEY); } catch (e) { /* storage blocked */ }
+  var canRemember = false;
+  try {
+    choice = localStorage.getItem(KEY);
+    localStorage.setItem(KEY + '-test', '1');
+    localStorage.removeItem(KEY + '-test');
+    canRemember = true;
+  } catch (e) { /* storage blocked */ }
+  if (choice !== 'yes' && choice !== 'no') choice = null;
+
+  var zone = '';
+  try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { /* unknown: ask first */ }
+  // Ask first if an opt-out could not be remembered or the browser signals "do not track"
+  var optOut = /^Europe\/(Kyiv|Kiev|Uzhgorod|Zaporozhye)$/.test(zone) && canRemember &&
+    !navigator.globalPrivacyControl && navigator.doNotTrack !== '1';
   var loaded = false;
 
   function gtag() { window.dataLayer.push(arguments); }
@@ -60,19 +83,21 @@
   bar.innerHTML = '<p></p><div class="consent-actions">' +
     '<button type="button" class="btn consent-btn" data-choice="yes"></button>' +
     '<button type="button" class="btn consent-btn" data-choice="no"></button></div>';
-  bar.hidden = choice === 'yes' || choice === 'no';
+  bar.hidden = choice !== null;
 
   var settings = document.createElement('button');
   settings.type = 'button';
   settings.className = 'consent-settings';
 
   function render() {
-    var t = TEXT[document.documentElement.lang] || TEXT.en;
-    bar.setAttribute('aria-label', t[3]);
+    var lang = document.documentElement.lang;
+    var ask = TEXT[lang] || TEXT.en;
+    var t = optOut ? (NOTICE[lang] || NOTICE.en) : ask;
+    bar.setAttribute('aria-label', ask[3]);
     bar.querySelector('p').textContent = t[0];
     bar.querySelector('[data-choice="yes"]').textContent = t[1];
     bar.querySelector('[data-choice="no"]').textContent = t[2];
-    settings.textContent = t[3];
+    settings.textContent = ask[3];
   }
 
   bar.addEventListener('click', function (e) {
@@ -97,7 +122,8 @@
   document.body.appendChild(bar);
   var footer = document.querySelector('.footer-bottom');
   if (footer) footer.appendChild(settings);
-  if (choice === 'yes') load();
+  if (choice === 'yes' || (choice === null && optOut)) load();
+  else if (choice === 'no') clearCookies();
 
   new MutationObserver(function () {
     render();

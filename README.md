@@ -2,14 +2,14 @@
 
 One-page website for **Ali Andr Logistics**: road freight within Ukraine and across the EU.
 
-Plain static site (HTML/CSS/JS), no build step. Fonts are self-hosted. The only third-party request is Google Tag Manager, after consent.
+Plain static site (HTML/CSS/JS), no build step. Fonts are self-hosted. The only third-party request is Google Tag Manager (after consent, or with opt-out on Ukrainian device time).
 
 ```
 index.html               page markup (English text is the default)
 404.html                 "page not found" page, with its own texts in all languages
 assets/css/styles.css    styles
 assets/js/main.js        languages (EN/UA/DE/ES/PL/SV), menus, quote form
-assets/js/analytics.js   cookie banner, Tag Manager (only after Accept, only on aliandr.com), events
+assets/js/analytics.js   cookie banner, Tag Manager (only on aliandr.com), events
 assets/img/map-europe.svg  base map: Ukraine (incl. Crimea), EU members, neighbours
 assets/img/map-dark.svg    simplified dark version of it, shown in the Coverage section
 assets/img/              logo variants, favicons, social preview image
