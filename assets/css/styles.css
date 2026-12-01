@@ -565,6 +565,27 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .footer-inner { grid-template-columns: 1fr; gap: 32px; }
 }
 
+/* ---------- Cookie consent ---------- */
+.consent {
+  position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 90;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px;
+  max-width: 860px; margin-inline: auto; padding: 18px 22px;
+  background: #fff; color: var(--text); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow-lg);
+}
+.consent[hidden] { display: none; }
+.consent p { flex: 1 1 320px; margin: 0; font-size: .95rem; line-height: 1.5; }
+.consent-actions { display: flex; gap: 10px; flex: 0 0 auto; }
+/* Accept and Decline look the same on purpose */
+.consent-btn { padding: 12px 22px; font-size: .92rem; background: var(--ink); color: #fff; border: 0; }
+.consent-btn:hover { background: var(--ink-3); }
+.consent-settings { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
+@media (max-width: 600px) {
+  .consent { padding: 16px; }
+  .consent-actions { flex: 1 1 100%; }
+  .consent-btn { flex: 1; padding-inline: 10px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }

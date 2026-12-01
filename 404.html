@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page not found — Ali Andr Logistics</title>
+  <meta name="theme-color" content="#111418">
+  <!-- Root-relative URLs: this page is served at any missing path -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <style>
+    body { background: var(--ink); }
+    .nf { min-height: 100vh; min-height: 100svh; padding-top: 0; }
+    .nf .container { display: flex; flex-direction: column; gap: 48px; padding-block: 24px 40px; }
+    .nf-logo img { display: block; height: 44px; width: auto; }
+    .nf-main { margin-block: auto; max-width: 640px; }
+    .nf-code { font: 800 clamp(6rem, 20vw, 11rem)/.9 var(--font-head); letter-spacing: -.04em; color: var(--accent); }
+    .nf h1 { margin-top: 24px; font-size: clamp(1.8rem, 1.3rem + 2vw, 2.75rem); }
+    .nf-contact { display: flex; flex-wrap: wrap; gap: 8px 28px; color: var(--muted-light); }
+    .nf-contact a { color: #fff; }
+  </style>
+</head>
+<body>
+  <section class="hero nf">
+    <svg class="hero-road" viewBox="0 0 900 800" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="roadFill" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stop-color="#ffffff" stop-opacity=".09"/>
+          <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="roadEdge" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stop-color="#ffffff" stop-opacity=".35"/>
+          <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="roadDash" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stop-color="#F5B301" stop-opacity="1"/>
+          <stop offset=".85" stop-color="#F5B301" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path class="road-surface" d="M120 800 C 420 600, 660 430, 920 352 L 920 366 C 700 450, 560 610, 520 800 Z" fill="url(#roadFill)"/>
+      <path d="M120 800 C 420 600, 660 430, 920 352" fill="none" stroke="url(#roadEdge)" stroke-width="3"/>
+      <path d="M520 800 C 560 610, 700 450, 920 366" fill="none" stroke="url(#roadEdge)" stroke-width="3"/>
+      <path class="road-dash" d="M320 800 C 500 600, 690 440, 920 359" fill="none" stroke="url(#roadDash)" stroke-width="7" stroke-linecap="butt" stroke-dasharray="46 34"/>
+    </svg>
+    <div class="container">
+      <a class="nf-logo" href="/"><img src="/assets/img/logo-horizontal-light.png" width="982" height="211" alt="Ali Andr Logistics"></a>
+      <main class="nf-main">
+        <p class="nf-code" aria-hidden="true">404</p>
+        <h1 data-t="title">This road leads nowhere</h1>
+        <p class="hero-lead" data-t="text">The page you are looking for does not exist or has moved. Let’s get you back on route.</p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="/" data-t="home">Back to home</a>
+          <a class="btn btn--ghost" href="/#contact" data-t="quote">Get a quote</a>
+        </div>
+      </main>
+      <p class="nf-contact">
+        <a href="tel:+380980721010">+380 98 072 10 10</a>
+        <a href="mailto:info@aliandr.com">info@aliandr.com</a>
+      </p>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      var T = {
+        uk: { doc: 'Сторінку не знайдено', title: 'Ця дорога нікуди не веде', text: 'Сторінки, яку ви шукаєте, не існує або її переміщено. Повернімося на маршрут.', home: 'На головну', quote: 'Розрахувати вартість' },
+        de: { doc: 'Seite nicht gefunden', title: 'Diese Straße führt ins Leere', text: 'Die gesuchte Seite existiert nicht oder wurde verschoben. Wir bringen Sie zurück auf die richtige Route.', home: 'Zur Startseite', quote: 'Angebot anfordern' },
+        es: { doc: 'Página no encontrada', title: 'Este camino no lleva a ninguna parte', text: 'La página que busca no existe o se ha movido. Volvamos a la ruta.', home: 'Volver al inicio', quote: 'Pedir presupuesto' },
+        pl: { doc: 'Nie znaleziono strony', title: 'Ta droga prowadzi donikąd', text: 'Strona, której szukasz, nie istnieje lub została przeniesiona. Wróćmy na trasę.', home: 'Strona główna', quote: 'Zapytaj o wycenę' },
+        sv: { doc: 'Sidan hittades inte', title: 'Den här vägen leder ingenstans', text: 'Sidan du söker finns inte eller har flyttats. Nu tar vi dig tillbaka på rätt väg.', home: 'Till startsidan', quote: 'Begär offert' }
+      };
+      // Same order as main.js: ?lang=, saved choice, browser languages, English
+      function known(l) { return l === 'en' || Object.prototype.hasOwnProperty.call(T, l); }
+      var picks = [(new URLSearchParams(location.search).get('lang') || '').toLowerCase().replace(/^ua$/, 'uk')];
+      try { picks.push(localStorage.getItem('aliandr-lang') || ''); } catch (e) { /* storage blocked */ }
+      (navigator.languages || [navigator.language || '']).forEach(function (l) { picks.push(String(l).slice(0, 2).toLowerCase()); });
+      var lang = picks.filter(known)[0] || 'en';
+      if (lang === 'en') return;
+      var d = T[lang];
+      document.documentElement.lang = lang;
+      document.title = d.doc + ' — Ali Andr Logistics';
+      document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = d[el.getAttribute('data-t')]; });
+    })();
+  </script>
+  <script src="/assets/js/analytics.js" defer></script>
+</body>
+</html>
