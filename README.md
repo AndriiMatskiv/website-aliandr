@@ -52,6 +52,6 @@ To use the aliandr.com domain:
 
 1. At the domain registrar, add DNS records:
    - `A` records for `aliandr.com` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - `CNAME` record for `www` → `andrii-a8c.github.io`
+   - `CNAME` record for `www` → `andriimatskiv.github.io`
 2. In the repo's Settings → Pages, set the custom domain to `aliandr.com` and tick "Enforce HTTPS"
    once the certificate is issued.
