@@ -7,22 +7,17 @@ Plain static site (HTML/CSS/JS), no build step. Fonts are self-hosted, so the pa
 ```
 index.html               page markup (English text is the default)
 assets/css/styles.css    styles
-assets/js/main.js        languages (EN/UA/DE/ES/PL), menus, quote form
+assets/js/main.js        languages (EN/UA/DE/ES/PL/SV), menus, quote form
 assets/img/map-europe.svg  base map: Ukraine (incl. Crimea), EU members, neighbours
 assets/img/              logo variants, favicons, social preview image
 assets/fonts/            Montserrat + Inter (latin, latin-ext, cyrillic), OFL licensed
 ```
 
-## Before going live
-
-Replace the placeholder office address and working hours in `index.html` (search for `TODO`).
-The translated versions are the `contact.address` and `contact.hoursValue` keys in `assets/js/main.js`.
-
 ## Languages
 
-English lives in `index.html`. Ukrainian, German, Spanish and Polish strings are in `assets/js/main.js`
-(`I18N.uk`, `I18N.de`, `I18N.es`, `I18N.pl`). Each element with `data-i18n="key"` gets its text from those.
-The language comes from `?lang=en|uk|de|es|pl`, then the visitor's last choice, then their browser language.
+English lives in `index.html`. Ukrainian, German, Spanish, Polish and Swedish strings are in `assets/js/main.js`
+(`I18N.uk`, `I18N.de`, `I18N.es`, `I18N.pl`, `I18N.sv`). Each element with `data-i18n="key"` gets its text from those.
+The language comes from `?lang=en|uk|de|es|pl|sv`, then the visitor's last choice, then their browser language.
 
 ## Map
 

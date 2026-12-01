@@ -376,18 +376,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   paint-order: stroke; stroke: #fff; stroke-width: 6px; stroke-linejoin: round;
 }
 .map-city--hub text { font-weight: 700; font-size: 15px; }
-.map-legend {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px;
-  margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line);
-  font-size: .92rem; color: var(--text);
-}
-.legend-item { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; }
-.legend-swatch { width: 16px; height: 16px; border-radius: 4px; }
-.legend-swatch--ua { background: var(--accent); }
-.legend-swatch--eu { background: #c9d0d9; }
-.legend-line { width: 28px; height: 0; border-top: 2.5px solid var(--ink); }
-.legend-line--intl { border-top-style: dashed; border-top-width: 2px; }
-.map-note { margin-left: auto; color: var(--muted); font-size: .88rem; }
 
 /* ---------- Steps ---------- */
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; position: relative; }
@@ -521,7 +509,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .map-city { transform: scale(1.35); }
   .map-routes--dom path { stroke-width: 3; }
   .map-routes--intl path { stroke-width: 2.6; }
-  .map-note { margin-left: 0; flex-basis: 100%; }
   .steps { grid-template-columns: repeat(2, 1fr); row-gap: 48px; }
   .steps::before { display: none; }
   .footer-inner { grid-template-columns: 1fr 1fr; }
@@ -541,12 +528,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .card { padding: 26px; }
   .section-head { margin-bottom: 40px; }
   .form-grid { grid-template-columns: 1fr; }
-  .map-canvas { aspect-ratio: 1.1 / 1; overflow: hidden; margin-inline: calc(var(--pad) * -1); }
-  .map-base { height: 100%; object-fit: cover; object-position: right center; }
-  .map-city { transform: scale(2.1); }
+  .map-canvas { overflow: hidden; margin-inline: calc(var(--pad) * -1); }
+  .map-city { transform: scale(2.4); }
   .map-routes--dom path { stroke-width: 4.5; }
   .map-routes--intl path { stroke-width: 4; stroke-dasharray: 10 11; }
-  .map-legend { gap: 10px 20px; font-size: .88rem; }
   .footer-inner { grid-template-columns: 1fr; gap: 32px; }
 }
 
